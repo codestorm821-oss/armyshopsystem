@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Incredible Calculator</title>
+
+</head><link rel="stylesheet" href="cal.css">
+<body>
+
+<div class="calculator">
+<input type="text" class="screen" id="screen" readonly>
+
+<div class="buttons">
+<button class="clear" onclick="clearScreen()">CL</button>
+<button onclick="deltwo()">⌫</button>
+<button onclick="add('%')">%</button>
+<button class="operator" onclick="add('/')">÷</button>
+
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button class="operator" onclick="add('*')">×</button>
+
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button class="operator" onclick="add('-')">−</button>
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button class="operator" onclick="add('+')">+</button>
+
+<button class="zero" onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button class="equal" onclick="calculate()">=</button>
+</div>
+</div>
+<script src="cal.js"></script>
+<script>
+    let screen = document.getElementById("screen");
+
+function add(value){
+  screen.value += value;
+}
+
+function clearScreen(){
+  screen.value = "";
+}
+
+function delone(){
+  screen.value = screen.value.slice(0,-1);
+}
+
+function calculate(){
+  try{
+    screen.value = eval(screen.value);
+  }catch{
+    screen.value = "Error";
+  }
+}
+
+document.addEventListener("keydown", function(e){
+  if("0123456789+-*/.%".includes(e.key)){
+    add(e.key);
+  }
+  if(e.key === "Enter"){
+    calculate();
+  }
+  if(e.key === "Backspace"){
+    delone();
+  }
+  if(e.key === "Escape"){
+    clearScreen();
+  }
+});
+</script>
+</body>
+</html>
